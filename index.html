@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOAS.COM - Football Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#0a0a0a;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+:root{
+  --orange:#ff6b00;
+  --dark:#0a0a0a;
+  --gray:#111;
+  --text:#e0e0e0;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  background:rgba(10,10,10,0.8);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:24px;
+  font-weight:800;
+  color:var(--orange);
+}
+
+.nav-logo img{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid var(--orange);
+  padding:5px;
+  background:rgba(10,10,10,0.8);
+  object-fit:contain;
+}
+
+.nav-logo span{
+  color:#fff;
+}
+
+nav ul{
+  display:flex;
+  gap:35px;
+  list-style:none;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#ccc;
+  font-weight:500;
+  font-size:15px;
+  transition:0.3s;
+  position:relative;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+  color:var(--orange);
+}
+
+nav ul li a.active::after{
+  content:'';
+  position:absolute;
+  bottom:-8px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:var(--orange);
+}
+
+/* SEARCH BOX + DROPDOWN */
+.search-box{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+
+.search-box input{
+  padding:10px 40px 10px 15px;
+  border-radius:25px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:rgba(17,17,17,0.8);
+  color:#fff;
+  width:220px;
+  outline:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.search-box input:focus{
+  border-color:var(--orange);
+  width:280px;
+  box-shadow:0 0 15px rgba(255,107,0,0.3);
+}
+
+.search-box span{
+  position:absolute;
+  right:15px;
+  color:#ccc;
+  pointer-events:none;
+}
+
+.search-dropdown{
+  position:absolute;
+  top:50px;
+  right:0;
+  width:320px;
+  max-height:400px;
+  overflow-y:auto;
+  background:rgba(17,17,17,0.95);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;
+  display:none;
+  z-index:2000;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+.search-dropdown.active{
+  display:block;
+}
+
+.search-item{
+  padding:15px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.search-item:hover{
+  background:rgba(255,107,0,0.1);
+  border-left:3px solid var(--orange);
+}
+
+.search-item h4{
+  color:var(--orange);
+  font-size:15px;
+  margin-bottom:5px;
+}
+
+.search-item p{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.5;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.search-section{
+  font-size:11px;
+  color:#666;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-top:5px;
+}
+
+/* SECTIONS */
+section{
+  display:none;
+  min-height:100vh;
+  padding:120px 8% 80px;
+}
+
+section.active{
+  display:block;
+  animation:fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* HERO */
+.hero{
+  width:100%;
+  min-height:100vh;
+  background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1920&h=1080&fit=crop');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero-logo{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  margin-bottom:30px;
+}
+
+.hero-logo img{
+  width:140px;
+  height:140px;
+  border:4px solid var(--orange);
+  border-radius:50%;
+  padding:15px;
+}
+
+.hero h1{
+  font-size:150px;
+  font-weight:800;
+  color:var(--orange);
+  letter-spacing:-2px;
+}
+
+.hero h1 span{
+  color:#fff;
+}
+
+.hero-subtitle{
+  font-size:18px;
+  letter-spacing:3px;
+  color:#ccc;
+  margin-top:10px;
+  margin-bottom:30px;
+}
+
+.hero p{
+  max-width:700px;
+  font-size:17px;
+  line-height:1.8;
+  color:var(--text);
+  margin-bottom:40px;
+}
+
+.btn{
+  padding:16px 45px;
+  background:var(--orange);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-weight:600;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(255,107,0,0.4);
+}
+
+/* FEATURE CARDS */
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  max-width:1200px;
+  margin-top:60px;
+}
+
+.feature-card{
+  background:rgba(17,17,17,0.6);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  padding:35px 20px;
+  text-align:center;
+  transition:0.3s;
+  cursor:pointer;
+}
+
+.feature-card:hover{
+  border-color:var(--orange);
+  transform:translateY(-8px);
+  background:rgba(255,107,0,0.05);
+}
+
+.feature-icon{
+  font-size:40px;
+  margin-bottom:15px;
+}
+
+.feature-card h3{
+  font-size:18px;
+  margin-bottom:10px;
+  color:#fff;
+}
+
+.feature-card p{
+  font-size:14px;
+  color:#aaa;
+  line-height:1.6;
+}
+
+/* CONTENT SECTION */
+.content-section h2{
+  font-size:48px;
+  color:var(--orange);
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.content-card{
+  background:var(--gray);
+  border-radius:20px;
+  padding:50px;
+  margin-bottom:30px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.content-card h3{
+  color:var(--orange);
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+.content-card p{
+  color:var(--text);
+  line-height:2;
+  font-size:16px;
+  margin-bottom:20px;
+}
+
+/* GRID PLAYERS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.player-card{
+  background:var(--gray);
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.05);
+  transition:0.3s;
+}
+
+.player-card:hover{
+  transform:translateY(-10px);
+  border-color:var(--orange);
+}
+
+.player-card img{
+  width:100%;
+  height:600px;
+  object-fit:cover;
+}
+
+.player-info{
+  padding:25px;
+}
+
+.player-info h3{
+  color:var(--orange);
+  font-size:22px;
+  margin-bottom:12px;
+}
+
+.player-info p{
+  color:var(--text);
+  line-height:1.8;
+  font-size:15px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  border-top:1px solid rgba(255,255,255,0.05);
+  color:#666;
+  font-size:14px;
+}
+
+@media(max-width:768px){
+  nav ul{display:none;}
+ .hero h1{font-size:50px;}
+ .hero-logo{flex-direction:column;gap:20px;}
+ .hero-logo img{width:100px;height:100px;}
+ .features{grid-template-columns:1fr;}
+ .content-card{padding:30px 20px;}
+ .search-box input{width:140px;}
+ .search-box input:focus{width:180px;}
+ .search-dropdown{width:260px;right:-50px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="https://img.freepik.com/vektor-premium/templat-desain-logo-vektor-huruf-awal-baut-b_248261-356.jpg">
+    BOAS<span>.COM</span>
+  </div>
+
+  <ul>
+    <li><a href="#" onclick="showPage('home')" class="active">Beranda</a></li>
+    <li><a href="#" onclick="showPage('sejarah')">Sejarah</a></li>
+    <li><a href="#" onclick="showPage('teknik')">Teknik Modern</a></li>
+    <li><a href="#" onclick="showPage('taktik')">Taktik</a></li>
+    <li><a href="#" onclick="showPage('tips')">Tips</a></li>
+    <li><a href="#" onclick="showPage('biografi')">Biografi</a></li>
+    <li><a href="#" onclick="showPage('tentang')">Tentang Kami</a></li>
+  </ul>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Cari materi..." onkeyup="searchMateri()" autocomplete="off">
+    <span>🔍</span>
+    <div id="searchDropdown" class="search-dropdown"></div>
+  </div>
+</nav>
+
+<!-- BERANDA -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-logo">
+      <img src="https://img.freepik.com/vektor-premium/templat-desain-logo-vektor-huruf-awal-baut-b_248261-356.jpg">
+      <h1>BOAS<span>.COM</span></h1>
+    </div>
+    <div class="hero-subtitle">FOOTBALL ACADEMY & INFORMATION CENTER</div>
+    <p>Situs informasi sepak bola terlengkap yang membahas sejarah, teknik, taktik, tips, dan biografi pemain terbaik dunia.</p>
+    <button class="btn" onclick="showPage('teknik')">JELAJAHI SEKARANG</button>
+
+    <div class="features">
+      <div class="feature-card" onclick="showPage('sejarah')">
+        <div class="feature-icon">📖</div>
+        <h3>Sejarah Sepak Bola</h3>
+        <p>Perjalanan panjang sepak bola dari masa ke masa.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('teknik')">
+        <div class="feature-icon">⚽</div>
+        <h3>Teknik Modern</h3>
+        <p>Pelajari teknik sepak bola terbaru dan paling efektif.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('taktik')">
+        <div class="feature-icon">🎯</div>
+        <h3>Taktik</h3>
+        <p>Strategi permainan yang digunakan tim profesional.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('tips')">
+        <div class="feature-icon">💡</div>
+        <h3>Tips</h3>
+        <p>Tips latihan dan pengembangan diri untuk pemain.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('biografi')">
+        <div class="feature-icon">👤</div>
+        <h3>Biografi Pemain</h3>
+        <p>Kisah inspiratif pemain sepak bola dunia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEJARAH -->
+<section id="sejarah">
+  <div class="content-section">
+    <h2>Sejarah Sepak Bola</h2>
+    <div class="content-card" data-search="asal usul sepak bola sejarah inggris fa 1863">
+      <h3>Asal Usul Sepak Bola</h3>
+      <p>Sepak bola modern lahir di Inggris pada tahun 1863 ketika The Football Association (FA) didirikan untuk membuat aturan baku. Namun, akar permainan ini telah ada sejak ribuan tahun lalu, berevolusi dari berbagai permainan tradisional di seluruh dunia.</p>
+      <p>1. Akar Permainan Kuno (Sebelum Masehi) Tiongkok Kuno (Abad ke-2 hingga ke-3 SM): Dikenal permainan cuju, di mana bola kulit diisi bulu dan harus ditendang masuk ke jaring kecil. Ini diakui sebagai cikal bakal sepak bola tertua.</p>
+      <p>2. Abad Pertengahan di Eropa Pada abad ke-8 hingga abad ke-12, permainan yang menyerupai sepak bola populer di Inggris. Namun, aturan sangat bebas dan cenderung brutal, hingga sempat dilarang oleh Walikota London pada tahun 1314.</p>
+    </div>
+    <div class="content-card" data-search="fifa fifa organisasi sepak bola dunia paris 1904">
+    <h3>lembaga sepak bola dunia</h3>
+     <b>FIFA</b> (Fédération Internationale de Football Association) bermula dari pertemuan di Paris pada 21 Mei 1904 yang diinisiasi oleh seorang jurnalis olahraga asal Prancis bernama Robert Guérin.Berikut adalah garis besar sejarah dan latar belakang berdirinya FIFA:
+<p>. Latar Belakang PendirianPada akhir abad ke-19 dan awal abad ke-20, olahraga sepak bola mengalami perkembangan yang sangat pesat dan popularitasnya meluas ke berbagai negara di luar Inggris. Semakin banyaknya pertandingan internasional antarnegara Eropa memunculkan kebutuhan mendesak akan adanya satu otoritas tunggal yang berfungsi untuk:Menyatukan berbagai asosiasi sepak bola nasional.Menstandardisasi dan menyatukan aturan permainan (regulasi) secara global.Mengatur administrasi transfer pemain dan sanksi internasional.Sebenarnya, saat itu sudah ada International Football Association Board (IFAB) yang dibentuk pada tahun 1886, namun keanggotaannya kala itu terbatas hanya untuk negara-negara Britania Raya (Inggris, Skotlandia, Wales, dan Irlandia Utara).2. Pertemuan Bersejarah di Paris (1904)Untuk merealisasikan wadah global tersebut, Robert Guérin mengundang perwakilan asosiasi sepak bola dari berbagai negara Eropa. Pertemuan bersejarah ini diadakan di belakang markas besar asosiasi atletik Prancis (Union des Sociétés Françaises de Sports Athlétiques - USFSA) di Rue Saint Honoré 229, Paris.</p>
+    </div>
+    <div class="content-card" data-search="pssi indonesia sejarah persatuan sepak bola indonesia soeratin 1930">
+      <h3>Lembaga Sepak Bola Indonesia</h3>
+      <p><b>PSSI</b> resmi didirikan pada 19 April 1930 di Yogyakarta dengan nama awal Persatuan Sepak Raga Seluruh Indonesia. Organisasi ini diprakarsai oleh Ir. Soeratin Sosrosoegondo sebagai wadah perjuangan nasionalisme dan alat pemersatu bangsa untuk melawan penjajah Belanda melalui sepak bola.Sejarah Berdirinya PSSISebelum PSSI lahir, bangsa Belanda memiliki organisasi sepak bola di Hindia Belanda yang bernama Nederlands Indisch Football Bond (NIVB) atau yang kemudian dikenal sebagai NIVU. Organisasi ini sangat eksklusif dan cenderung membatasi partisipasi kaum pribumi.Menanggapi diskriminasi tersebut, Ir. Soeratin Sosrosoegondo—seorang insinyur lulusan Jerman yang baru kembali ke Tanah Air—berinisiatif mengumpulkan tokoh-tokoh pergerakan sepak bola dari berbagai daerah seperti Solo, Yogyakarta, dan Bandung. Pertemuan ini dilakukan secara sembunyi-sembunyi agar tidak terendus oleh pihak Belanda.Kesepakatan bersama akhirnya tercapai dalam pertemuan di Yogyakarta, yang menandai lahirnya PSSI. Pada kongres pertamanya, nama organisasi ini ditetapkan sebagai Persatuan Sepak Raga Seluruh Indonesia, dengan Ir. Soeratin Sosrosoegondo didapuk sebagai Ketua Umum yang pertama.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEKNIK -->
+<section id="teknik">
+  <div class="content-section">
+    <h2>Teknik Sepak Bola Modern</h2>
+    <div class="content-card" data-search="high pressing klopp menekan pertahanan agresif liverpool gegenpressing">
+      <h3>High Pressing</h3>
+      <p>High pressing adalah taktik sepak bola di mana tim memberikan tekanan intens kepada lawan di area pertahanan mereka sendiri. Tujuannya adalah merebut bola dengan cepat di sepertiga akhir lapangan, membatasi ruang gerak, dan memaksa lawan melakukan kesalahan (turnover) agar bisa mencetak gol secara langsung.</p>
+<p>Cara Kerja & Teknik Utama</p>
+<p>-Tekanan Kolektif: Dilakukan secara bersamaan dan terkoordinasi oleh beberapa pemain, bukan oleh satu orang saja.</p>
+<P>-Menutup Jalur Umpan (Passing Lanes): Pemain tidak hanya mengejar bola, tetapi juga menutup opsi operan agar lawan tidak punya pilihan selain membuang bola.</p>
+<p>-Garis Pertahanan Tinggi: Lini pertahanan (bek) ikut maju mendekati garis tengah lapangan untuk mempersempit ruang gerak lawan.</p>
+    </div>
+    <div class="content-card" data-search="tiki taka pep guardiola possession passing barcelona possession football">
+      <h3>Tiki Taka</h3>
+      <p>Gaya bermain ini identik dengan kejayaan klub FC Barcelona di era kepelatihan Pep Guardiola dan Timnas Spanyol yang mendominasi sepak bola dunia</p>
+<p>Elemen Utama Tiki-taka</p>
+<P>-Penguasaan Bola (Ball Possession): Mempertahankan bola selama mungkin untuk mengontrol ritme pertandingan dan meminimalkan peluang lawan menyerang.</p>
+<P>-Umpan Pendek & Cepat: Aliran bola dilakukan dari kaki ke kaki menggunakan satu atau dua sentuhan untuk mengalirkan bola melewati ruang-ruang sempit.</p>
+<P>-Pergerakan Konstan: Pemain tanpa bola terus bergerak mencari ruang kosong agar rekan setim memiliki opsi operan.</p>
+<P>-Pencegatan Balik (Pressing): Saat bola berhasil direbut lawan, pemain langsung melakukan pressing ketat secara agresif untuk merebutnya kembali secepat mungkin.</p>
+    </div>
+    <div class="content-card" data-search="first touch scanning kontrol bola teknik dasar">
+      <h3>First Touch & Scanning</h3>
+     <p>First Touch (Sentuhan Pertama)</p>
+<p>-Pengertian: Kemampuan pemain untuk menguasai dan menghentikan bola hasil operan dari rekan setim agar bola tetap berada dalam jangkauan atau siap untuk diumpan, ditembak, atau digiring.</p>
+<P>-Tujuan: Bukan sekadar "menghentikan" bola mati, melainkan mempersiapkan bola ke ruang atau posisi terbaik untuk langkah selanjutnya.</p>
+<P>-Kualitas: First touch yang baik akan mengatur tempo permainan, mengecoh lawan yang menekan, dan menjaga alur serangan tim tetap lancar.</p>
+<p>Scanning</p>
+<p>Pengertian: Kebiasaan seorang pemain untuk dengan sengaja mengalihkan pandangannya dari bola untuk melihat sekeliling lapangan.</p>
+<P>Tujuan: Membaca situasi di lapangan. Dengan melihat posisi kawan, lawan, dan ruang kosong sebelum bola datang, pemain bisa merencanakan keputusan lebih cepat dan tepat.</p>
+<P>Penerapan: Biasanya dilakukan beberapa kali, seperti saat berlari tanpa bola, atau beberapa detik sebelum menerima operan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAKTIK -->
+<section id="taktik">
+  <div class="content-section">
+    <h2>Taktik Pelatih Dunia</h2>
+    <div class="grid">
+      <div class="player-card">
+        <img src="https://www.mancity.com/meta/media/ekah5vg2/pep-guardiola-with-the-trophy.png?width=800">
+        <div class="player-info">
+          <h3>Pep Guardiola</h3>
+                  <p>  Taktik paling terkenal dari Pep Guardiola adalah Juego de Posisi (permainan posisi), yang menekankan penguasaan bola yang dominan, pressing ketat setelah kehilangan bola, dan formasi cair yang sering berubah. Ia merevolusi formasi sepak bola dengan pendekatan inovatif di lapangan.</p>
+<P>(Inovasi dan elemen kunci taktiknya meliputi)</p>
+<P> -Inovasi Peran PemainFull-back Inverted (Bek Sayap Terbalik): Bek sayap bergerak maju ke tengah lapangan untuk menjadi gelandang tambahan saat tim menyerang. Ini memperkuat penguasaan bola dan melindungi area dari serangan balik.</p>
+<P>-False 9 (Penyerang Palsu): Menempatkan penyerang murni (seperti Lionel Messi) di posisi yang lebih dalam untuk menarik bek lawan keluar dari posisinya, menciptakan ruang kosong di lini pertahanan.</P>
+        </div>
+      </div>
+      <div class="player-card">
+        <img src="https://assets.goal.com/images/v3/blt41529b6e0c7ea72c/a8d158de97b4fc41ee02bb5297f186e823623168.jpg?width=800">
+        <div class="player-info">
+          <h3>SIR ALEX FERGUSON</h3>
+             <p>Taktik Sir Alex Ferguson berpusat pada permainan menyerang yang cepat, langsung (direct), dan mengandalkan fleksibilitas. Ia dikenal dengan pakem 4-4-2 yang dinamis, kemampuan adaptasi luar biasa, serta penekanan pada mentalitas pemenang dan determinasi skuad hingga peluit akhir.</P>
+<p>(Berikut adalah pilar utama dari taktik dan filosofi Ferguson selama membesut Manchester United)</P>
+<p>-Sepak Bola Menyerang & Transisi Cepat: Ferguson menginstruksikan timnya untuk memindahkan bola dari area pertahanan ke kotak penalti lawan secepat mungkin. Ia menuntut para pemainnya untuk selalu "berpikir dan bermain ke depan", serta menghindari operan lambat ke belakang.Formasi 4-4-2 yang Asimetris: Meski di atas kertas terlihat kaku, formasinya sangat cair. Ia sering menggunakan peran pemain sayap murni (seperti Ryan Giggs) di satu sisi dan penyerang sayap yang menusuk ke dalam (seperti Cristiano Ronaldo) di sisi berlawanan. Ini dipadukan dengan pergerakan bek sayap yang saling melengkapi dalam membantu serangan</P>
+<p>-Manajemen Pemain & Fleksibilitas Taktis: Strategi Ferguson disesuaikan dengan kekuatan individu pemain yang ia miliki. Ia tidak pernah memaksakan satu pakem taktik yang mengorbankan insting pemain bintangnya, melainkan meramu sistem yang membuat mereka bisa mengekspresikan diri.</P>
+<p>-Rotasi & Skuad yang Kuat: Pendekatan modernnya tercermin dalam fleksibilitas rotasi skuad. Ia selalu memastikan seluruh pemain mendapat menit bermain yang cukup, yang memungkinkan timnya bermain menekan dan menjaga tempo tinggi sepanjang musim.Mentalitas </P>'
+<p>-Fergie Time: Instruksi taktiknya mencakup instruksi khusus untuk terus menekan dan menyerang tanpa henti ketika tim tertinggal di menit-menit akhir, menciptakan fenomena ikonik yang sering disebut dengan Fergie Time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="content-section">
+    <h2>Tips & Trik Sepak Bola</h2>
+    <div class="content-card" data-search="dribbling teknik menggiring bola latihan cone zigzag">
+      <h3>1. Latih Dribbling Setiap Hari</h3>
+         <p
